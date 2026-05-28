@@ -1,0 +1,17 @@
+server {
+    listen 8090;
+    server_name _;
+    root /var/www/moonchat;
+    index moonnchat.html proxy.php auth.php;
+
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

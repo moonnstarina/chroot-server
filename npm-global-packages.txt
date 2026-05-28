@@ -1,0 +1,10 @@
+/usr/local/lib
+├── @beledarian/mcp-local-memory@1.1.0
+├── @github/copilot@1.0.52
+├── @google/gemini-cli@0.43.0
+├── @openai/codex@0.132.0
+├── corepack@0.32.0
+├── npm@10.9.2
+├── openclaw@2026.3.13
+└── serve@14.2.6
+

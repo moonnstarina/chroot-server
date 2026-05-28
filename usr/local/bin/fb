@@ -1,0 +1,4 @@
+#!/bin/bash
+kill -9 $(ps aux | grep filebrowser | grep -v grep | awk '{print $1}') 2>/dev/null
+filebrowser --database /etc/filebrowser.db --port 8080 --address 0.0.0.0 &
+echo "Filebrowser running at http://localhost:8080"

@@ -1,0 +1,23 @@
+tunnel: 4b1f03de-65d9-4aa0-a28f-635aa828558a
+credentials-file: /root/.cloudflared/4b1f03de-65d9-4aa0-a28f-635aa828558a.json
+ingress:
+  - hostname: momon.qzz.io
+    service: http://localhost:8080
+  - hostname: moonchat.momon.qzz.io
+    service: http://localhost:8090
+  - hostname: n8n.momon.qzz.io
+    service: http://localhost:5678
+    originRequest:
+      connectTimeout: 30s
+      keepAliveTimeout: 90s
+  - hostname: terminal.momon.qzz.io
+    service: http://localhost:8082
+  - hostname: files.momon.qzz.io
+    service: http://localhost:8070
+  - hostname: galang.momon.qzz.io
+    service: http://localhost:8081
+  - hostname: opencode.momon.qzz.io
+    service: http://localhost:4096
+  - hostname: code.momon.qzz.io
+    service: http://localhost:8084
+  - service: http_status:404

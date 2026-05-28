@@ -1,0 +1,46 @@
+- [2026-05-16] Dual memory aktif: MCP memory + notes.md backup. AGENTS.md updated dengan instruksi auto-save.
+- [2026-05-16] hcom di chroot: default terminal (Termux) gak available, pake --terminal tmux. Gemini 'koda' sukses spawn via tmux, inject 'tes' berhasil.
+- [2026-05-16] Gemini CLI terinstall di /usr/local/bin/gemini. Akses via hcom --terminal tmux.
+- [2026-05-16] hcom test: Gemini (nova) stuck di skill prompt, Codex (niru) OK. Inject 'tes' ke dua agent, lalu kill.
+- [2026-05-16] DbGate dihapus dari AGENTS.md & memory — pindah ke Adminer. Ganti GoTTY ke ttyd di startserver.sh.
+- [2026-05-16] User switched from GoTTY to ttyd. Binary ttyd used instead of gotty. ttyd bind 127.0.0.1:9090 via nginx proxy /terminal with CSS padding fix.
+- [2026-05-16] Fix ttyd top-clipped: added nginx proxy /terminal with CSS padding-top:56px. ttyd bind 127.0.0.1:9090 -b /terminal. cloudflared terminal.momon.qzz.io routed via nginx:8080/terminal
+- [2026-05-16] Fixed server: cloudflared tunnel restarted (terminal ingress changed to port 8082), Laravel-galang fixed (symlink + composer install + .env + key + SQLite perms), nginx reloaded, all services 200 OK
+- [2026-05-16] Auto-start opencode serve (port 4097) added to startserver.sh
+- [2026-05-16] REMINDER: user said 'lainya simpan dulu ingatkan' — cek sesi berikutnya buat task pending
+- [2026-05-17] code-server v4.118.0 installed. Config: ~/.config/code-server/config.yaml, bind 127.0.0.1:8083, password: dude.21122008. Nginx reverse proxy /code/ -> 8083 via portfolio config. Added to startserver.sh.
+- [2026-05-17] Services panel added to portfolio: password-protected (211208) modal with links to all subdomain services (filebrowser, n8n, terminal, opencode, moonchat, galang, code-server, adminer)
+- [2026-05-19] Portfolio modal system selesai: popup triggered via tombol System di nav, konten info server (Hardware, Network, Services), glassmorphism, hidden scrollbar, cache-bust pake ?v=3
+- [2026-05-19] Zellij dihapus total (binary, config, cache). Layout dashboard.kdl & scripts ~/.config/dashboard/ disimpan.
+- [2026-05-19] Code-server proxy dipindah dari /code/ (port 8080) ke port 8084 langsung (bare proxy tanpa sub-path), fix error vscode-remote:// file system provider
+- [2026-05-20] Cloudflare tunnel remote config fix: code.momon.qzz.io added via API (PUT configurations, version 45->46). Root cause: tunnel uses remote (cloudflare-managed) config, not local config.yml.
+- [2026-05-24] Momon suka konsep Terminal Portfolio pake GSAP. Breakdown: /var/www/html/portfolio-animasi-breakdown.md. Dia punya reference image sendiri. Adaptasi konsep, gak copy mentah.
+- [2026-05-24] Fix /terminal prefix match nginx (location = /terminal) biar gak catch terminal-portfolio.html. Added Cache-Control no-cache for terminal-portfolio.html via nginx.
+- [2026-05-24] Terminal portfolio full redesign: real CLI input with autocomplete, history (arrow up/down), tab complete, neofetch ASCII banner on boot, 12 commands + aliases, GSAP timeline boot sequence, CRT scanline overlay, responsive.
+- [2026-05-25] Clone repo fauzil27/portofolio (macOS desktop simulator Next.js) ke /var/www/portofolio. Akan dirombak jadi server dashboard.
+- [2026-05-25] Taskbar Windows-style (auto-hide, running apps, start button, clock) added to /var/www/portofolio/app/components/portofolio/Taskbar.tsx
+- [2026-05-25] Portofolio di /var/www/portofolio jalan pake static build via serve di port 3000 (ganti dari next dev karena Turbopack chunk URL bracket gak cocok sama proxy)
+- [2026-05-25] Safari window dirombak jadi embedded browser pake iframe. Bookmarks: Server, n8n, Files, Terminal, Code, Adminer, GitHub, WA, Email.
+- [2026-05-26] Portfolio macOS desktop replace index.html di /var/www/html/ via nginx :8080. serve :3000 dimatikan.
+
+- [2026-05-26] Fix PDF loading (403 permission error) + zoom in/out controls on Resume
+- [2026-05-26] Restructure public/assets: images/ui, images/dock, images/gallery, images/wallpaper
+- [2026-05-26] New dock apps: FileBrowser, Adminer, n8n, Code Server (external URLs)
+- [2026-05-26] All dock & desktop icons replaced with custom PNGs uploaded via FileBrowser
+- [2026-05-26] Image compression: wallpaper 2.2MB→228KB (JPEG), logo 396KB→24KB, galang 634KB→43KB, total ~8MB→3.3MB
+- [2026-05-26] BootScreen: render content behind overlay, wait for images to load, max 8s timeout
+- [2026-05-26] Added ?v=2 cache buster on all dock/service icons
+- [2026-05-26] User manggil saya "mon"
+
+- [2026-05-26] NEXT: Bahas konsep "app okay", responsive, dan fitur pendukung kecil (besok)
+- [2026-05-26] Nama 'mon' untuk AI (momon), bukan user. Ditambahkan ke system prompt AGENTS.md.
+- [2026-05-26] Nama user: Galang (panggil: Galang / bang). Bukan momon. Updated AGENTS.md.
+- [2026-05-26] Portfolio dual mode: default 'portfolio' (scrollable macOS-themed), hidden trigger (triple-click logo / footer button) ke 'desktop' (full macOS desktop dengan akses server). Kembali via icon mode.svg di navbar.
+- [2026-05-26] Fix 403 PNG di portfolio: file permissions root:root 640, nginx worker www-data gak bisa baca. chmod -R a+rX /var/www/html/images/
+- [2026-05-26] Fix image 403: files di public/ dan out/ punya permission 640 (root:root). Nginx worker www-data gak bisa baca. Fix: chmod -R a+rX pada public/, out/, dan /var/www/html/ setiap abis build & deploy.
+- [2026-05-26] Portfolio deploy (npm build + rsync + chmod) ditambahkan ke startserver.sh
+- [2026-05-26] Adminer re-downloaded; rsync exclude adminer.php added to startserver.sh & package.json deploy
+
+- [2026-05-26] Portfolio bg-black/50 → bg-black/80 (darker)
+- [2026-05-26] Adminer re-downloaded (kepotong rsync --delete), exclude adminer.php ditambah ke startserver.sh & package.json
+- [2026-05-26] AGENTS.md diperbarui: sesi baru WAJIB baca notes.md + recall + list_recent_memories dulu

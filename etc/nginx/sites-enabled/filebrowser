@@ -1,0 +1,26 @@
+server {
+    listen 8070;
+    server_name _;
+    client_max_body_size 0;
+
+    location /custom.js {
+        alias /branding/filebrowser_custom.js;
+        add_header Content-Type application/javascript;
+        add_header Access-Control-Allow-Origin "*";
+    }
+
+    location /stats {
+        proxy_pass http://127.0.0.1:7000/stats;
+        add_header Content-Type application/json;
+        add_header Access-Control-Allow-Origin "*";
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:8071;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        
+        sub_filter '</head>' '<script src="/custom.js"></script></head>';
+        sub_filter_once on;
+    }
+}

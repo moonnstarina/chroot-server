@@ -1,0 +1,67 @@
+server {
+    listen 8080;
+    server_name _;
+    root /var/www/html;
+    index index.php index.html;
+    
+    include /etc/nginx/mime.types;
+    types {
+        application/javascript mjs;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    
+    location ^~ /laravel-galang {
+        alias /var/www/laravel-galang/public;
+        index index.php;
+        try_files $uri $uri/ @laravel;
+
+        location ~ \.php$ {
+            include fastcgi_params;
+            fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+            fastcgi_param SCRIPT_FILENAME $request_filename;
+        }
+    }
+
+    location @laravel {
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME /var/www/laravel-galang/public/index.php;
+    }
+    
+    location = /terminal {
+        return 301 /terminal/;
+    }
+
+    location ~* /terminal-portfolio\.(html|css|js)$ {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        add_header Expires 0;
+        add_header Pragma no-cache;
+    }
+
+    location /terminal/ {
+        proxy_pass http://127.0.0.1:9090/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Authorization $http_authorization;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Real-IP $remote_addr;
+
+        sub_filter '</head>' '<style>html, body { height: 100%; margin: 0; overflow: hidden; } #terminal { padding-top: 64px; } .xterm { font-size: 14px !important; }</style></head>';
+        sub_filter_once on;
+    }
+
+    location /code/ {
+        return 301 http://$host:8084/;
+    }
+
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+}
